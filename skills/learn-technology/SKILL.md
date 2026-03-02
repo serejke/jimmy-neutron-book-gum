@@ -42,7 +42,7 @@ Use `AskUserQuestion` to gather requirements. Ask all questions in a single call
 
 5. **Output path** — Where to create the repo? Suggest `~/Documents/learning/<technology-name>-playground` as default.
 
-6. **Credentials** — Does this technology need external credentials (API keys, cloud accounts)? If so, we'll use `.env` for configuration. (Yes/No based on what the technology needs)
+6. **Credentials** — Does this technology need external credentials (API keys, cloud accounts)? If so, we'll provide a `.env.sample` with config and secrets sections. (Yes/No based on what the technology needs)
 
 ### Present the plan
 
@@ -66,7 +66,7 @@ Create the project structure. Follow patterns from `scaffold-template.md`.
 <repo>/
 ├── docker-compose.yml
 ├── Makefile
-├── .env                    # (if needed for tunable parameters)
+├── .env.sample             # (if needed — config + secrets template)
 ├── .gitignore
 ├── README.md               # (placeholder — filled in Phase 3)
 ├── SPEC.md                 # (placeholder — filled in Phase 3)

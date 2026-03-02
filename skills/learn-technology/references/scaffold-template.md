@@ -164,9 +164,8 @@ __pycache__/
 .venv/
 venv/
 
-# Environment (if secrets are used)
-.env.local
-.env.*.local
+# Environment
+.env
 
 # Docker
 # (don't ignore docker-compose.yml or Dockerfile — those are the project)
@@ -176,7 +175,20 @@ data/
 *.parquet
 ```
 
-Note: `.env` itself is NOT gitignored if it contains only default tunable parameters (no secrets). If it contains real credentials, add `.env` to `.gitignore` and provide `.env.example`.
+`.env` is always gitignored. Commit `.env.sample` with all variables, clearly separated:
+
+```env
+# === Configuration ===
+BATCH_SIZE=1000
+NUM_BATCHES=10
+SERVICE_PORT=8080
+
+# === Secrets (fill in before running) ===
+# API_KEY=
+# DB_PASSWORD=
+```
+
+The `make up` target (or README quick start) should instruct the user to `cp .env.sample .env` on first use.
 
 ---
 

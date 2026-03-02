@@ -63,9 +63,9 @@ Checklist the skill follows to ensure every generated learning repo meets a cons
 
 ## Environment & Configuration
 
-- [ ] `.env` file for tunable parameters (where applicable)
-- [ ] `.env` is NOT gitignored if it only contains defaults (no secrets)
-- [ ] If real credentials are needed, provide `.env.example` and gitignore `.env`
+- [ ] `.env` is always gitignored
+- [ ] `.env.sample` committed with all variables, clearly separated into config and secrets sections
+- [ ] `make up` or README instructs user to `cp .env.sample .env` on first use
 - [ ] All connection details in demo scripts come from environment variables
 
 ## Git

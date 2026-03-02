@@ -42,7 +42,7 @@ The skill walks you through an interactive workflow:
 <technology>-playground/
 ├── docker-compose.yml          # Self-contained, pinned versions, healthchecks
 ├── Makefile                    # up/down/clean/demo-*/status/logs/shell
-├── .env                        # Tunable parameters (if applicable)
+├── .env.sample                 # Config + secrets template (cp to .env)
 ├── .gitignore
 ├── README.md                   # Quick start, architecture, demo table
 ├── SPEC.md                     # Full specification
