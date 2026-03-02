@@ -1,0 +1,11 @@
+{
+  "name": "learn-technology-plugin",
+  "version": "1.0.0",
+  "description": "Generate fully runnable Docker Compose learning repos for any technology. Creates demos, first-principles documentation, and Makefile targets.",
+  "author": "serejke",
+  "skills": [
+    {
+      "path": "skills/learn-technology/SKILL.md"
+    }
+  ]
+}

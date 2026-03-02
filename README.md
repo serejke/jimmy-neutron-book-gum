@@ -1,0 +1,83 @@
+# jimmy-neutron-book-gum
+
+Claude Code plugin that generates fully runnable Docker Compose learning repos for any technology. One command turns a topic into a hands-on playground with demos, first-principles documentation, and Makefile automation.
+
+## Install
+
+```bash
+/plugin marketplace add serejke/jimmy-neutron-book-gum
+/plugin install learn-technology-plugin
+```
+
+## Usage
+
+```
+/learn-technology <topic>
+```
+
+Examples:
+
+```
+/learn-technology Temporal workflows
+/learn-technology Apache Kafka
+/learn-technology HashiCorp Vault
+/learn-technology Redis
+/learn-technology Elasticsearch
+```
+
+The skill walks you through an interactive workflow:
+
+1. **Research** — web searches for latest versions, official images, best practices
+2. **Scope** — asks what you want to focus on, your experience level, preferred language
+3. **Plan** — presents a list of demos and docs for your approval
+4. **Scaffold** — creates docker-compose.yml, Makefile, setup scripts
+5. **Demos** — writes one script per concept (idempotent, labeled output)
+6. **Docs** — README, SPEC, first-principles guides for senior developers
+7. **Verify** — runs `make up && make demo-all` to confirm everything works
+8. **Summary** — prints what was created and how to use it
+
+## What Gets Generated
+
+```
+<technology>-playground/
+├── docker-compose.yml          # Self-contained, pinned versions, healthchecks
+├── Makefile                    # up/down/clean/demo-*/status/logs/shell
+├── .env                        # Tunable parameters (if applicable)
+├── .gitignore
+├── README.md                   # Quick start, architecture, demo table
+├── SPEC.md                     # Full specification
+├── setup.sh                    # One-time initialization
+├── Dockerfile                  # Demo runtime (Python + dependencies)
+├── requirements.txt
+├── demos/
+│   ├── concept_one.py          # Each demo: labeled output, idempotent
+│   ├── concept_two.py
+│   └── ...
+└── docs/
+    ├── concepts.md             # First-principles: why, how, tradeoffs
+    └── ...
+```
+
+Every generated repo follows the same conventions:
+
+- `make up` starts services, `make demo-all` runs everything, `make down` tears down
+- `make clean` resets all state (removes volumes)
+- `make shell` for interactive exploration
+- Demos are idempotent — safe to run any number of times
+- Docs written for senior developers — thorough on "why", not hand-holding
+
+## Example Repos
+
+Repos created with this workflow:
+
+- [vault-playground](https://github.com/serejke/vault-playground) — HashiCorp Vault: KV secrets, dynamic DB credentials, transit encryption, AppRole auth, response wrapping
+- [iceberg-example](https://github.com/serejke/iceberg-example) — Apache Iceberg: time travel, schema evolution, partition evolution with simulated trade data
+
+## Requirements
+
+- Docker and Docker Compose
+- Claude Code with plugin support
+
+## License
+
+MIT
