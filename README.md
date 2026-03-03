@@ -89,8 +89,9 @@ Every generated repo follows the same conventions:
 
 Repos created with this workflow:
 
-- [vault-playground](https://github.com/serejke/vault-playground) — HashiCorp Vault: KV secrets, dynamic DB credentials, transit encryption, AppRole auth, response wrapping
-- [iceberg-example](https://github.com/serejke/iceberg-example) — Apache Iceberg: time travel, schema evolution, partition evolution with simulated trade data
+- [hashicorp-vault-playground](https://github.com/serejke/hashicorp-vault-playground) — HashiCorp Vault: KV secrets, dynamic DB credentials, transit encryption, AppRole auth, response wrapping
+- [apache-iceberg-playground](https://github.com/serejke/apache-iceberg-playground) — Apache Iceberg: time travel, schema evolution, partition evolution with simulated trade data
+- [agent-browser-playground](https://github.com/serejke/agent-browser-playground) — Browser automation with AI agents
 
 ## Requirements
 
