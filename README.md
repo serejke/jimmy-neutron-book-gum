@@ -1,12 +1,31 @@
 # jimmy-neutron-book-gum
 
+> *"Why spend mass hours reading documentation when you can just... chew it?"*
+>
+> Remember when Jimmy Neutron invented a gum that let you absorb an entire book just by chewing it? ([watch the scene](https://youtu.be/x1ambhfSnBA))
+> This plugin is that gum — but for technology. Pop in a topic, chew for a bit, and suddenly you have a fully runnable playground with demos, docs, and everything you need to actually *understand* it.
+>
+> No more tutorial hell. No more "hello world" that teaches you nothing. Just chew and learn.
+
+<p align="center">
+  <img src="https://i.redd.it/6ye4c5p7dwy51.jpg" alt="Jimmy Neutron Book Gum" width="400">
+</p>
+
 Claude Code plugin that generates fully runnable Docker Compose learning repos for any technology. One command turns a topic into a hands-on playground with demos, first-principles documentation, and Makefile automation.
 
 ## Install
 
-```bash
+From Claude Code, add the marketplace and install the plugin:
+
+```
 /plugin marketplace add serejke/jimmy-neutron-book-gum
 /plugin install learn-technology
+```
+
+For local development, load the plugin directly from a checkout:
+
+```bash
+claude --plugin-dir /path/to/jimmy-neutron-book-gum
 ```
 
 ## Usage
