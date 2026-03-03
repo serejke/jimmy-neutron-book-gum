@@ -6,23 +6,23 @@ Claude Code plugin that generates fully runnable Docker Compose learning repos f
 
 ```bash
 /plugin marketplace add serejke/jimmy-neutron-book-gum
-/plugin install learn-technology-plugin
+/plugin install learn-technology
 ```
 
 ## Usage
 
 ```
-/learn-technology <topic>
+/learn-technology:learn-technology <topic>
 ```
 
 Examples:
 
 ```
-/learn-technology Temporal workflows
-/learn-technology Apache Kafka
-/learn-technology HashiCorp Vault
-/learn-technology Redis
-/learn-technology Elasticsearch
+/learn-technology:learn-technology Temporal workflows
+/learn-technology:learn-technology Apache Kafka
+/learn-technology:learn-technology HashiCorp Vault
+/learn-technology:learn-technology Redis
+/learn-technology:learn-technology Elasticsearch
 ```
 
 The skill walks you through an interactive workflow:

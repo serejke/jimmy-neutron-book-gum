@@ -1,12 +1,13 @@
 {
   "name": "jimmy-neutron-book-gum",
-  "description": "Generate fully runnable Docker Compose learning repos for any technology",
+  "owner": {
+    "name": "serejke"
+  },
   "plugins": [
     {
-      "id": "learn-technology-plugin",
-      "name": "Learn Technology",
-      "description": "Create hands-on learning repos with demos, documentation, and Docker Compose",
-      "path": "."
+      "name": "learn-technology",
+      "description": "Generate fully runnable Docker Compose learning repos for any technology",
+      "source": "."
     }
   ]
 }
