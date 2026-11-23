@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "learn-technology",
-      "description": "Generate fully runnable Docker Compose learning repos for any technology",
+      "description": "Generate fully runnable Docker Compose learning repos for any technology or programming language",
       "source": "./"
     }
   ]

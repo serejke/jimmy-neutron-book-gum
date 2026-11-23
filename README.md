@@ -11,7 +11,7 @@
   <img src="https://i.redd.it/6ye4c5p7dwy51.jpg" alt="Jimmy Neutron Book Gum" width="400">
 </p>
 
-Claude Code plugin that generates fully runnable Docker Compose learning repos for any technology. One command turns a topic into a hands-on playground with demos, first-principles documentation, and Makefile automation.
+Claude Code plugin that generates fully runnable Docker Compose learning repos for any technology or programming language. One command turns a topic into a hands-on playground with demos, first-principles documentation, and Makefile automation.
 
 ## Install
 
@@ -42,7 +42,14 @@ Examples:
 /learn-technology:learn-technology HashiCorp Vault
 /learn-technology:learn-technology Redis
 /learn-technology:learn-technology Elasticsearch
+/learn-technology:learn-technology OCaml
+/learn-technology:learn-technology Haskell
 ```
+
+The skill picks one of two tracks from the topic:
+
+- **Technology track** — a system you run: databases, brokers, secrets managers, table formats. Docker services plus one demo script per concept.
+- **Language track** — a programming language. A book that compiles: a 14-part curriculum of runnable chapters whose output is checked by tests.
 
 The skill walks you through an interactive workflow:
 
@@ -55,7 +62,7 @@ The skill walks you through an interactive workflow:
 7. **Verify** — runs `make up && make demo-all` to confirm everything works
 8. **Summary** — prints what was created and how to use it
 
-## What Gets Generated
+## What Gets Generated — Technology Track
 
 ```
 <technology>-playground/
@@ -85,6 +92,37 @@ Every generated repo follows the same conventions:
 - Demos are idempotent — safe to run any number of times
 - Docs written for senior developers — thorough on "why", not hand-holding
 
+## What Gets Generated — Language Track
+
+```
+<language>-playground/
+├── Dockerfile                  # Pinned toolchain image + dependencies
+├── docker-compose.yml          # Toolchain service; project services (e.g. Postgres) under profiles
+├── Makefile                    # build/test/repl/chapter-NN/runtimes/errors/exercises/demo-all
+├── README.md                   # How to read the repo, curriculum table, runtime comparison
+├── SPEC.md                     # Versions + coverage matrix: every curriculum item → file or N/A
+├── chapters/                   # 14 parts, one concept per file, output checked by snapshot tests
+│   ├── 00_toolchain/  01_basics/  02_functions/  03_data/  04_types/
+│   ├── 05_modules/  06_errors/  07_monads_effects/  08_memory/  09_concurrency/
+│   └── 10_metaprogramming/  11_testing/  12_performance/  13_frontier/
+├── runtimes/                   # Every concurrency runtime on the same two workloads + pitfalls
+├── projects/                   # 3–5 real use cases: CLI, interpreter, HTTP service, domain project
+├── errors/                     # Common compiler errors, each checked to fail with its message
+├── exercises/ + solutions/     # Failing tests to make pass; solutions verified
+└── docs/                       # Language model, type system, monads & effects, runtimes, coming-from-<lang>
+```
+
+The curriculum covers:
+
+- **Constructs** — bindings, functions, closures, tail calls, data types, pattern matching, collections, mutability, equality
+- **Type system** — inference and its limits, generics, ad-hoc polymorphism, variance, abstract and phantom types, GADTs/HKT/whatever the language has, each with the compiler error it prevents
+- **Modules and abstraction** — signatures, functors/generics, dynamic dispatch, OOP or its absence
+- **Monads and effects** — built from the problem up: hand-written bind, the language's sugar, State/Reader/Writer/Parser from scratch, law tests, applicative validation, effect composition (transformers, effect handlers), async as a monad
+- **Memory and runtime** — value representation, GC or ownership, compilation model, FFI
+- **Concurrency runtimes** — every runtime in the ecosystem (threads, green threads, promise loops, futures, effect handlers, actors, data parallelism, STM) on the same I/O-bound and CPU-bound workloads, with cancellation, timeouts, backpressure and the classic pitfalls, summarized in one measured comparison table
+- **Metaprogramming, testing, performance, and the frontier** — the features unique to the language
+- **Use cases** — projects from the domains where the language is used in production
+
 ## Example Repos
 
 Repos created with this workflow:
@@ -95,7 +133,7 @@ Repos created with this workflow:
 
 ## Requirements
 
-- Docker and Docker Compose
+- Docker and Docker Compose (the language track also runs natively with `make RUN= <target>` if the toolchain is installed)
 - Claude Code with plugin support
 
 ## License

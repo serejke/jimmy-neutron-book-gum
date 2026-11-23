@@ -81,3 +81,35 @@ Checklist the skill follows to ensure every generated learning repo meets a cons
 - [ ] Architecture diagrams use ASCII art (no external tools needed)
 - [ ] File structure is flat where possible — avoid deep nesting
 - [ ] requirements.txt pins major versions (e.g., `hvac>=2.0,<3.0`)
+
+## Language Track
+
+Applies in addition to the sections above (Docker Compose, Makefile, `.env`, Git) when the topic is a programming language.
+
+### Coverage
+- [ ] Research listed every concurrency runtime in the ecosystem with maintenance status
+- [ ] Every checklist item of `language-curriculum.md` has a file or `N/A: <reason>` in the SPEC coverage matrix
+- [ ] Every `N/A` chapter shows the idiom the language uses instead
+- [ ] Part 07 builds monads from the problem up, includes the law tests, and covers effect composition
+- [ ] Part 09 implements both canonical workloads for every included runtime, plus its pitfalls
+- [ ] Part 13 covers the features research found distinctive or new in recent releases
+- [ ] Projects come from the domains where the language is used in production; one fits the user's domain
+
+### Chapters
+- [ ] One concept per file, 50–200 lines, header with real-world use, "coming from", and covered items
+- [ ] Labeled steps that print what they demonstrate; a `Takeaways` comment at the end
+- [ ] Output checked by the language's native snapshot mechanism (or `expected.txt`)
+- [ ] Non-deterministic lines prefixed `time:` / `nondet:` and ignored by the check; nothing else ignored
+- [ ] No compiler warnings, except a warning a chapter demonstrates and names
+
+### Checks
+- [ ] `make errors`: each file fails to compile and stderr contains its `EXPECT:` text
+- [ ] `make exercises` runs and exits 0 with failures shown; `make solutions` passes
+- [ ] `make runtimes` prints the comparison table; `FAIL=1` cancels cleanly in every runtime
+- [ ] `make clean && make image && make demo-all` passes, twice in a row
+- [ ] Every toolchain target runs through `$(RUN)`, so `make RUN= <target>` runs natively
+
+### Docs
+- [ ] `docs/coming-from-<lang>.md` for each language the user named
+- [ ] `docs/runtimes.md` holds the taxonomy table, the measured comparison table and a recommendation
+- [ ] Toolchain, image and library versions pinned and listed in SPEC.md

@@ -1,21 +1,39 @@
 ---
 name: learn-technology
 description: >
-  Generate a fully runnable Docker Compose learning repo for any technology.
-  Creates demos, first-principles documentation, and Makefile targets.
-  Use when user wants to learn a new technology hands-on.
-  Triggers on "learn", "tutorial", "playground", "hands-on".
+  Generate a fully runnable Docker Compose learning repo for any technology or
+  programming language. For a technology (Kafka, Vault, Iceberg): services,
+  demos, first-principles docs. For a language (OCaml, Haskell, Rust, Go): a
+  14-part curriculum of checked, runnable chapters covering every construct,
+  the type system, monads and effects, the memory model, every concurrency
+  runtime compared on the same workloads, metaprogramming, real-world
+  projects, an errors gallery and exercises.
+  Use when user wants to learn a new technology or language hands-on.
+  Triggers on "learn", "tutorial", "playground", "hands-on", "learn <language>".
 ---
 
 # Learn Technology
 
-You are building a fully runnable, self-contained Docker Compose learning repo for a technology the user wants to learn. The output is a git repository with demos, documentation, and infrastructure — everything runs with `make up && make demo-all`.
+You are building a fully runnable, self-contained Docker Compose learning repo for a technology or programming language the user wants to learn. The output is a git repository with demos, documentation, and infrastructure — everything runs with `make demo-all`.
+
+## Choose the track
+
+Decide first, from the topic:
+
+- **Technology track** — the topic is a system you run and talk to: a database, broker, secrets manager, table format, framework with a server. Follow Phases 0–5 below.
+- **Language track** — the topic is a programming language (or a language-level runtime ecosystem, like "Haskell concurrency"). Follow `references/language-track.md` for Phases 0–5 instead of the phases below, and cover everything in `references/language-curriculum.md`.
+
+If the topic is both (e.g., "Elixir and OTP"), use the language track; services the projects need go in its compose file.
 
 Read the reference files before starting:
-- `skills/learn-technology/references/scaffold-template.md` — Docker Compose, Makefile, and demo patterns
-- `skills/learn-technology/references/quality-standards.md` — quality checklist to follow throughout
+- `skills/learn-technology/references/scaffold-template.md` — Docker Compose, Makefile, and demo patterns (both tracks)
+- `skills/learn-technology/references/quality-standards.md` — quality checklist to follow throughout (both tracks)
+- `skills/learn-technology/references/language-track.md` — workflow and repo layout for a language (language track)
+- `skills/learn-technology/references/language-curriculum.md` — what a language repo must cover (language track)
 
 ---
+
+# Technology Track
 
 ## Phase 0: Research & Scope
 

@@ -1,7 +1,7 @@
 {
   "name": "learn-technology",
-  "version": "1.0.0",
-  "description": "Generate fully runnable Docker Compose learning repos for any technology. Creates demos, first-principles documentation, and Makefile targets.",
+  "version": "1.1.0",
+  "description": "Generate fully runnable Docker Compose learning repos for any technology or programming language. Technologies get services, demos and first-principles docs; languages get a checked 14-part curriculum covering constructs, type system, monads and effects, and every concurrency runtime.",
   "author": {
     "name": "serejke"
   }
